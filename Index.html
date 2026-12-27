@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canta la parola</title>
+<meta name="claude:search" content="Gioco musicale di gruppo da telefono, fino a 10 giocatori. Si estrae una parola in italiano e inglese, si canta una canzone che la contiene e si assegnano i punti. Gioco da festa tipo karaoke.">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f0ff;--card:#fff;--ink:#24104f;--hot:#c4136b;--sun:#ffd23f;--line:#cfc3ee;box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b0b3b;--card:#2d1760;--ink:#fff;--hot:#ff5fa8;--line:#533a91;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1b0b3b;--card:#2d1760;--ink:#fff;--hot:#ff5fa8;--line:#533a91;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 17px Nunito,system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:20px 16px;text-align:center}
+h1,h2,.word{font-family:Bungee,Impact,sans-serif;font-weight:400}
+h1{color:var(--hot);font-size:30px}
+button,input{font:900 17px Nunito,system-ui,sans-serif;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:12px}
+button{cursor:pointer}
+.big{width:100%;background:var(--sun);border-color:var(--sun);color:#24104f;font-size:20px;padding:17px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.row{display:flex;align-items:center;gap:8px;margin:8px 0;text-align:left}
+.row input{flex:1;min-width:0}
+.av{font-size:28px;min-width:58px;padding:6px}
+.who{flex:1;min-width:0;overflow-wrap:anywhere}
+.who small{display:block;opacity:.75}
+.pts{font:24px Bungee,Impact,sans-serif;min-width:40px;text-align:center}
+.stage{border:6px dotted var(--sun);border-radius:28px;background:var(--card);padding:36px 10px;margin:16px 0}
+.word{font-size:clamp(30px,11vw,54px);overflow-wrap:anywhere}
+.en{color:var(--hot);margin-top:18px}
+main.play{max-width:none;display:flex;flex-direction:column;height:100vh;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding:8px}
+.play .stage{flex:1;min-height:0;margin:0 0 8px;padding:4px;display:flex;flex-direction:column;justify-content:center}
+.play .word{font-size:min(calc(105vw / var(--n)),24vh);line-height:1.1;white-space:nowrap}
+.play .en{margin-top:4vh}
+.mini{display:flex;justify-content:center;gap:10px}
+.mini button{font-size:14px;padding:7px 14px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const WORDS=`amore:love,cuore:heart,sole:sun,luna:moon,stella:star,cielo:sky,mare:sea,notte:night,giorno:day,sogno:dream
+vita:life,tempo:time,mondo:world,strada:road,casa:home,occhi:eyes,bacio:kiss,mano:hand,fuoco:fire,pioggia:rain
+vento:wind,neve:snow,estate:summer,inverno:winter,primavera:spring,autunno:autumn,fiore:flower,rosa:rose,albero:tree,fiume:river
+montagna:mountain,isola:island,spiaggia:beach,onda:wave,sabbia:sand,nuvola:cloud,arcobaleno:rainbow,tuono:thunder,tempesta:storm,luce:light
+buio:darkness,ombra:shadow,alba:dawn,tramonto:sunset,mattina:morning,sera:evening,domani:tomorrow,ieri:yesterday,oggi:today,sempre:forever
+mai:never,ancora:again,insieme:together,solo:alone,libertà:freedom,pace:peace,guerra:war,speranza:hope,paura:fear,gioia:joy
+dolore:pain,lacrime:tears,sorriso:smile,felicità:happiness,anima:soul,angelo:angel,diavolo:devil,paradiso:heaven,inferno:hell,Dio:God
+re:king,regina:queen,principessa:princess,uomo:man,donna:woman,ragazzo:boy,ragazza:girl,bambino:child,mamma:mother,papà:father
+fratello:brother,sorella:sister,amico:friend,nemico:enemy,nome:name,voce:voice,canzone:song,musica:music,ballo:dance,festa:party
+ritmo:rhythm,silenzio:silence,parola:word,lettera:letter,telefono:phone,radio:radio,treno:train,macchina:car,aereo:plane,barca:boat
+città:city,porta:door,finestra:window,letto:bed,stanza:room,muro:wall,ponte:bridge,scala:stairs,giardino:garden,chiave:key
+oro:gold,argento:silver,diamante:diamond,soldi:money,anello:ring,corona:crown,specchio:mirror,orologio:clock,foto:picture,libro:book
+vino:wine,caffè:coffee,zucchero:sugar,miele:honey,sale:salt,acqua:water,pane:bread,fragola:strawberry,limone:lemon,ciliegia:cherry
+rosso:red,blu:blue,nero:black,bianco:white,giallo:yellow,verde:green,viso:face,capelli:hair,labbra:lips,pelle:skin
+sangue:blood,testa:head,piedi:feet,braccia:arms,corpo:body,respiro:breath,febbre:fever,follia:madness,magia:magic,miracolo:miracle
+destino:destiny,fortuna:luck,promessa:promise,segreto:secret,bugia:lie,verità:truth,storia:story,ricordo:memory,addio:goodbye,ciao:hello
+perdono:forgiveness,orgoglio:pride,gelosia:jealousy,passione:passion,desiderio:desire,bellezza:beauty,giovinezza:youth,eroe:hero,soldato:soldier,straniero:stranger
+leone:lion,tigre:tiger,lupo:wolf,gatto:cat,cane:dog,cavallo:horse,uccello:bird,farfalla:butterfly,aquila:eagle,serpente:snake
+volare:to fly,cantare:to sing,ballare:to dance,piangere:to cry,ridere:to laugh,dormire:to sleep,correre:to run,aspettare:to wait,credere:to believe,vivere:to live
+morire:to die,sognare:to dream,baciare:to kiss,tornare:to return,partire:to leave,restare:to stay,cadere:to fall,gridare:to shout,toccare:to touch,pensare:to think`.split(/[,\n]/).map(w=>w.split(':'));
+const AV=[['🦁','Leone Stonato'],['🦄','Unicorno Urlante'],['🐸','Rana Rock'],['🐼','Panda Pop'],['🐙','Polpo DJ'],['🦊','Volpe Vocalist'],['🐧','Pinguino Lirico'],['🐵','Scimmia Rap'],['🦖','T-Rex Trap'],['🐷','Porcellino Soul'],['🦉','Gufo Melodico'],['🐝','Ape Acuta']];
+const KEY='cantaparola',app=document.getElementById('app');
+let S={screen:'count',players:[],used:[],word:null},saved=false;
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.players){S=d;saved=true}}catch(e){}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const btn=(a,t,c='big')=>`<button class="${c}" data-a="${a}">${t}</button>`;
+const who=p=>`<span class="who">${esc(p.name)}<small>${AV[p.av][1]}</small></span>`;
+let armed=false;
+function draw(){
+ const s=S.screen;let h='';
+ if(s=='count')h=`<h1>Canta la parola</h1><p>Esce una parola, prendi il microfono e canta una canzone che la contiene.</p><h2>Quanti giocatori?</h2><div class="grid">${[1,2,3,4,5,6,7,8,9,10].map(n=>btn('n'+n,n,'')).join('')}</div>`;
+ if(s=='names')h=`<h2>Chi gioca?</h2><p>Tocca l’avatar per cambiarlo.</p>${S.players.map((p,i)=>`<div class="row">${btn('a'+i,AV[p.av][0],'av')}<div class="who"><input style="width:100%" data-i="${i}" maxlength="18" placeholder="Giocatore ${i+1}" value="${esc(p.name)}"><small>${AV[p.av][1]}</small></div></div>`).join('')}${btn('go','Inizia a giocare')}${btn('new','Indietro')}`;
+ if(s=='word'){const w=WORDS[S.word];h=`<div class="stage" aria-live="polite" style="--n:${Math.max(5,w[0].length,w[1].length)}"><div class="word">${w[0].toUpperCase()}</div><div class="word en" lang="en">${w[1].toUpperCase()}</div></div><div class="mini">${btn('next','Cambia parola','')}${btn('score','Assegna i punti','')}</div>`}
+ if(s=='score'||s=='end'){
+  const end=s=='end',list=S.players.map((p,i)=>({...p,i}));
+  if(end)list.sort((a,b)=>b.pts-a.pts);
+  const top=Math.max(...list.map(p=>p.pts));
+  h=`<h2>${end?'Classifica finale':'Chi ha cantato?'}</h2>${list.map(p=>`<div class="row"><span class="av">${end&&p.pts==top?'🏆':AV[p.av][0]}</span>${who(p)}${end?'':btn('m'+p.i,'−1','')}<span class="pts">${p.pts}</span>${end?'':btn('p'+p.i,'+1','')}</div>`).join('')}`;
+  h+=end?btn('again','Rivincita')+btn('new','Nuovi giocatori'):btn('next','Prossima parola')+btn('end','Termina la partita')}
+ app.className=s=='word'?'play':'';
+ app.innerHTML=h;
+}
+function next(){
+ if(S.used.length>=WORDS.length)S.used=[];
+ const free=WORDS.map((_,i)=>i).filter(i=>!S.used.includes(i));
+ S.word=free[Math.floor(Math.random()*free.length)];S.used.push(S.word);S.screen='word';
+}
+app.addEventListener('input',e=>{S.players[e.target.dataset.i].name=e.target.value;save()});
+app.addEventListener('click',e=>{
+ const a=e.target.dataset.a;if(!a)return;
+ const n=+a.slice(1);
+ if(/^n\d/.test(a)){S.players=Array.from({length:n},(_,i)=>({name:'',av:i,pts:0}));S.screen='names'}
+ else if(/^a\d/.test(a)){const p=S.players[n],taken=S.players.map(x=>x.av);do p.av=(p.av+1)%AV.length;while(taken.includes(p.av))}
+ else if(/^p\d/.test(a))S.players[n].pts++;
+ else if(/^m\d/.test(a))S.players[n].pts=Math.max(0,S.players[n].pts-1);
+ else if(a=='go'){S.players.forEach((p,i)=>p.name=p.name.trim()||'Giocatore '+(i+1));next()}
+ else if(a=='next')next();
+ else if(a=='score'||a=='end')S.screen=a;
+ else if(a=='again'){S.players.forEach(p=>p.pts=0);next()}
+ else if(a=='new'){S={screen:'count',players:[],used:S.used,word:null}}
+ save();draw();
+ if(a!='p'+n&&a!='m'+n&&a!='a'+n)scrollTo(0,0);
+});
+draw();
+</script>
+</body>
+</html>
