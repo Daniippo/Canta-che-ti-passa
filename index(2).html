@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#65b918">
+  <meta name="description" content="Una parola, mille canzoni! Gioco musicale da 1 a 10 giocatori, in italiano e inglese.">
+  <title>Canta che ti passa!</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KIDxkZWZzPgogIDxwYXR0ZXJuIGlkPSJsb29wcyIgd2lkdGg9IjciIGhlaWdodD0iNiIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTS44IDEuMlEzLjUgNS4yIDYuMiAxLjJNLjggNC4yUTMuNS4yIDYuMiA0LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1NTcwZSIgc3Ryb2tlLXdpZHRoPSIuNyIgb3BhY2l0eT0iLjgiLz48L3BhdHRlcm4+CiAgPHBhdHRlcm4gaWQ9ImJsYWNrbG9vcHMiIHdpZHRoPSI3IiBoZWlnaHQ9IjYiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGQ9Ik0uOCAxLjJRMy41IDUuMiA2LjIgMS4yTS44IDQuMlEzLjUuMiA2LjIgNC4yIiBmaWxsPSJub25lIiBzdHJva2U9IiM2NDY0NjQiIHN0cm9rZS13aWR0aD0iLjgiIG9wYWNpdHk9Ii45Ii8+PC9wYXR0ZXJuPgogPC9kZWZzPgogPGcgdHJhbnNmb3JtPSJyb3RhdGUoMTggNTAgNTApIj4KIDxyZWN0IHg9IjM2IiB5PSI0NiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjQ2IiByeD0iOCIgZmlsbD0iIzcwYzYxZCIgc3Ryb2tlPSIjMjU0YjE1IiBzdHJva2Utd2lkdGg9IjIiLz4KIDxyZWN0IHg9IjM2IiB5PSI0NiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjQ2IiByeD0iOCIgZmlsbD0idXJsKCNsb29wcykiLz4KIDxjaXJjbGUgY3g9IjUwIiBjeT0iMzEiIHI9IjI1IiBmaWxsPSIjMjAyMDIwIiBzdHJva2U9IiMxMjEyMTIiIHN0cm9rZS13aWR0aD0iMiIvPgogPGNpcmNsZSBjeD0iNTAiIGN5PSIzMSIgcj0iMjQiIGZpbGw9InVybCgjYmxhY2tsb29wcykiLz4KIDwvZz4KIDxwYXRoIGQ9Ik0xNiAyMGwtNy02TTEzIDM1SDVNODIgMTVsNy03TTg3IDMxbDktMiIgc3Ryb2tlPSIjNjViOTE4IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" type="image/svg+xml">
+  <style>
+:root {
+  color-scheme: light;
+  --bg:#f8faf2; --paper:#fff; --ink:#1c3425; --green:#65b918;
+  --forest:#285b22; --muted:#607160; --border:#d4e4cc; --pale:#eaf6db;
+  --danger:#9a3432; --danger-bg:#fbefed;
+  font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-weight: 600; font-size: 17px;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--bg); }
+main { width:min(100%,520px); margin:auto; padding:24px 18px max(24px,env(safe-area-inset-bottom)); text-align:center; }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(38px, 11vw, 58px); letter-spacing:-.065em; line-height:.97; font-weight:950; color:var(--forest); }
+h1 span { display:block; color:var(--forest); font-size:.75em; margin-top:5px; }
+h2 { font-size:26px; letter-spacing:-.035em; margin:24px 0 15px; }
+p { line-height:1.55; }
+button,input { font:inherit; }
+button { min-height:46px; border:2px solid var(--border); background:var(--paper); color:var(--ink); padding:10px 14px; border-radius:14px; font-weight:800; cursor:pointer; touch-action:manipulation; }
+button:hover { border-color:var(--green); }
+button:focus-visible,input:focus-visible,summary:focus-visible { outline:3px solid #347d0b; outline-offset:3px; }
+button:active { transform:translateY(1px); }
+.big { display:block; width:100%; margin-top:12px; min-height:54px; }
+.primary { background:var(--green); border-color:var(--green); color:#152d10; }
+.secondary { background:transparent; }
+.brand { display:flex; flex-direction:column; align-items:center; gap:7px; margin:5px 0 19px; }
+.brand img { width:95px; height:95px; transform:rotate(12deg); }
+.tagline { font-size:18px; margin-top:6px; color:var(--muted); }
+.meta { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:16px 0; font-size:14px; }
+.meta span { padding:5px 10px; background:var(--pale); border:1px solid var(--border); border-radius:99px; }
+.grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+.grid button { font-size:21px; padding:13px 5px; }
+.rules { text-align:left; background:var(--paper); border:1px solid var(--border); border-radius:18px; padding:15px; margin-top:20px; font-size:15px; }
+.rules summary { font-weight:850; cursor:pointer; color:var(--forest); }
+.rules ul { margin:10px 0 0; padding-left:20px; line-height:1.6; }
+.rules li + li { margin-top:5px; }
+.row { display:flex; align-items:center; text-align:left; gap:10px; background:var(--paper); padding:10px; border:1px solid var(--border); border-radius:16px; margin:8px 0; }
+.av { font-size:26px; width:48px; min-width:48px; padding:5px; text-align:center; }
+.who { flex:1; min-width:0; overflow-wrap:anywhere; }
+.who small { display:block; color:var(--muted); font-size:12px; margin-top:3px; }
+.who input { width:100%; min-width:0; color:var(--ink); border:1px solid var(--border); background:var(--bg); border-radius:10px; padding:9px; font-size:16px; }
+.pts { min-width:31px; font-size:24px; font-weight:900; text-align:center; font-variant-numeric:tabular-nums; }
+.step { color:var(--muted); font-size:14px; }
+.play { width:100%; max-width:none; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; padding:12px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); }
+.playhead { display:flex; justify-content:space-between; align-items:center; padding:5px 5px 12px; text-align:left; font-size:14px; color:var(--muted); }
+.playhead strong { color:var(--forest); }
+.stage { flex:1; min-height:240px; display:flex; flex-direction:column; justify-content:center; align-items:center; border:4px dashed var(--green); border-radius:30px; background:var(--paper); padding:20px 10px; margin-bottom:12px; }
+.lang { font-weight:800; font-size:13px; letter-spacing:.15em; color:var(--muted); margin:12px 0 7px; }
+.word { font-size:clamp(22px,min(12vw,calc(136vw / var(--n))),120px); font-weight:950; line-height:1.05; letter-spacing:-.05em; max-width:100%; overflow-wrap:anywhere; }
+.en { color:var(--forest); }
+.stage .divider { width:60px;height:4px;border-radius:20px;background:var(--green);margin:22px 0 12px; }
+.mini { display:flex; gap:8px; }
+.mini button { flex:1; font-size:15px; }
+.score-word { display:inline-block; background:var(--pale); border-radius:20px; color:var(--forest); padding:7px 13px; margin-bottom:10px; font-size:14px; }
+.score-hint { font-size:14px; color:var(--muted); margin:0 6px 12px; }
+.plus { background:var(--pale); border-color:#a6d48f; color:var(--forest); }
+.minus { background:var(--danger-bg); border-color:#e4c2bd; color:var(--danger); }
+.plus,.minus { padding:8px; min-width:43px; }
+button:disabled { opacity:.4; cursor:not-allowed; transform:none; }
+.winner { border:2px solid var(--green); background:var(--pale); }
+.footer { margin-top:20px; font-size:12px; color:var(--muted); }
+@media (min-width:800px) { .play { padding:20px; } .mini { max-width:560px; width:100%; align-self:center; } }
+@media (max-width:360px) { .row { gap:5px; padding:7px; }.av { width:42px; min-width:42px; }.plus,.minus { min-width:39px; } }
+@media (prefers-color-scheme:dark) {
+ :root {color-scheme:dark;--bg:#162318;--paper:#203224;--ink:#f4faef;--forest:#a5e67a;--muted:#afc3ad;--border:#405c40;--pale:#2d4625;--danger:#ffb5ad;--danger-bg:#482925;}
+}
+
+</style>
+</head>
+<body>
+  <main id="app" aria-label="Canta che ti passa"></main>
+  <noscript>Per giocare, attiva JavaScript nel browser.</noscript>
+<script>
+// Le 200 coppie di parole del gioco originale.
+const WORDS = `amore:love,cuore:heart,sole:sun,luna:moon,stella:star,cielo:sky,mare:sea,notte:night,giorno:day,sogno:dream
+vita:life,tempo:time,mondo:world,strada:road,casa:home,occhi:eyes,bacio:kiss,mano:hand,fuoco:fire,pioggia:rain
+vento:wind,neve:snow,estate:summer,inverno:winter,primavera:spring,autunno:autumn,fiore:flower,rosa:rose,albero:tree,fiume:river
+montagna:mountain,isola:island,spiaggia:beach,onda:wave,sabbia:sand,nuvola:cloud,arcobaleno:rainbow,tuono:thunder,tempesta:storm,luce:light
+buio:darkness,ombra:shadow,alba:dawn,tramonto:sunset,mattina:morning,sera:evening,domani:tomorrow,ieri:yesterday,oggi:today,sempre:forever
+mai:never,ancora:again,insieme:together,solo:alone,libertà:freedom,pace:peace,guerra:war,speranza:hope,paura:fear,gioia:joy
+dolore:pain,lacrime:tears,sorriso:smile,felicità:happiness,anima:soul,angelo:angel,diavolo:devil,paradiso:heaven,inferno:hell,Dio:God
+re:king,regina:queen,principessa:princess,uomo:man,donna:woman,ragazzo:boy,ragazza:girl,bambino:child,mamma:mother,papà:father
+fratello:brother,sorella:sister,amico:friend,nemico:enemy,nome:name,voce:voice,canzone:song,musica:music,ballo:dance,festa:party
+ritmo:rhythm,silenzio:silence,parola:word,lettera:letter,telefono:phone,radio:radio,treno:train,macchina:car,aereo:plane,barca:boat
+città:city,porta:door,finestra:window,letto:bed,stanza:room,muro:wall,ponte:bridge,scala:stairs,giardino:garden,chiave:key
+oro:gold,argento:silver,diamante:diamond,soldi:money,anello:ring,corona:crown,specchio:mirror,orologio:clock,foto:picture,libro:book
+vino:wine,caffè:coffee,zucchero:sugar,miele:honey,sale:salt,acqua:water,pane:bread,fragola:strawberry,limone:lemon,ciliegia:cherry
+rosso:red,blu:blue,nero:black,bianco:white,giallo:yellow,verde:green,viso:face,capelli:hair,labbra:lips,pelle:skin
+sangue:blood,testa:head,piedi:feet,braccia:arms,corpo:body,respiro:breath,febbre:fever,follia:madness,magia:magic,miracolo:miracle
+destino:destiny,fortuna:luck,promessa:promise,segreto:secret,bugia:lie,verità:truth,storia:story,ricordo:memory,addio:goodbye,ciao:hello
+perdono:forgiveness,orgoglio:pride,gelosia:jealousy,passione:passion,desiderio:desire,bellezza:beauty,giovinezza:youth,eroe:hero,soldato:soldier,straniero:stranger
+leone:lion,tigre:tiger,lupo:wolf,gatto:cat,cane:dog,cavallo:horse,uccello:bird,farfalla:butterfly,aquila:eagle,serpente:snake
+volare:to fly,cantare:to sing,ballare:to dance,piangere:to cry,ridere:to laugh,dormire:to sleep,correre:to run,aspettare:to wait,credere:to believe,vivere:to live
+morire:to die,sognare:to dream,baciare:to kiss,tornare:to return,partire:to leave,restare:to stay,cadere:to fall,gridare:to shout,toccare:to touch,pensare:to think`.split(/[,\n]/).map(w=>w.split(':'));
+
+'use strict';
+const AV=[['🦁','Leone Stonato'],['🦄','Unicorno Urlante'],['🐸','Rana Rock'],['🐼','Panda Pop'],['🐙','Polpo DJ'],['🦊','Volpe Vocalist'],['🐧','Pinguino Lirico'],['🐵','Scimmia Rap'],['🦖','T-Rex Trap'],['🐷','Porcellino Soul'],['🦉','Gufo Melodico'],['🐝','Ape Acuta']];
+const KEY='cantaparola',app=document.getElementById('app');
+let S={screen:'count',players:[],used:[],word:null,round:0};
+try {
+  const d=JSON.parse(localStorage.getItem(KEY));
+  if(d && ['count','names','word','score','end'].includes(d.screen)
+    && Array.isArray(d.players) && d.players.length<=10
+    && d.players.every(p=>p && typeof p.name==='string' && Number.isInteger(p.av) && p.av>=0 && p.av<AV.length && Number.isInteger(p.pts) && p.pts>=0)
+    && Array.isArray(d.used) && d.used.every(i=>Number.isInteger(i)&&i>=0&&i<WORDS.length)
+    && (d.screen==='count'||d.players.length>0)
+    && (!['word','score','end'].includes(d.screen)||(Number.isInteger(d.word)&&d.word>=0&&d.word<WORDS.length))) {
+    S={...S,...d,used:[...new Set(d.used)],round:Number.isInteger(d.round)?d.round:Math.max(1,d.used.length)};
+  }
+} catch(e){}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const btn=(a,t,c='big primary',extra='')=>`<button type="button" class="${c}" data-a="${a}" ${extra}>${t}</button>`;
+const who=p=>`<span class="who">${esc(p.name)}<small>${AV[p.av][1]}</small></span>`;
+const rules=`<details class="rules"><summary>Come si gioca?</summary><ul>
+<li>Estrai una parola in italiano e inglese.</li>
+<li>Prendi il microfono e canta un passaggio che contiene esattamente una delle due parole.</li>
+<li><strong>+1</strong> se la parola è esatta. <strong>−1</strong> se prendi il microfono ma sbagli o non ti viene in mente una canzone.</li>
+<li>Se non prendi il microfono, i tuoi punti restano invariati. Il totale non scende sotto zero.</li>
+<li>Se sbagli, gli altri possono provare con la stessa parola. Il gruppo decide se la risposta è valida.</li>
+<li>Vince chi ha più punti quando si conclude la partita. Non importa se sei stonato!</li></ul></details>`;
+function draw(){
+ const s=S.screen;let h='';
+ if(s==='count')h=`<div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KIDxkZWZzPgogIDxwYXR0ZXJuIGlkPSJsb29wcyIgd2lkdGg9IjciIGhlaWdodD0iNiIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTS44IDEuMlEzLjUgNS4yIDYuMiAxLjJNLjggNC4yUTMuNS4yIDYuMiA0LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1NTcwZSIgc3Ryb2tlLXdpZHRoPSIuNyIgb3BhY2l0eT0iLjgiLz48L3BhdHRlcm4+CiAgPHBhdHRlcm4gaWQ9ImJsYWNrbG9vcHMiIHdpZHRoPSI3IiBoZWlnaHQ9IjYiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGQ9Ik0uOCAxLjJRMy41IDUuMiA2LjIgMS4yTS44IDQuMlEzLjUuMiA2LjIgNC4yIiBmaWxsPSJub25lIiBzdHJva2U9IiM2NDY0NjQiIHN0cm9rZS13aWR0aD0iLjgiIG9wYWNpdHk9Ii45Ii8+PC9wYXR0ZXJuPgogPC9kZWZzPgogPGcgdHJhbnNmb3JtPSJyb3RhdGUoMTggNTAgNTApIj4KIDxyZWN0IHg9IjM2IiB5PSI0NiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjQ2IiByeD0iOCIgZmlsbD0iIzcwYzYxZCIgc3Ryb2tlPSIjMjU0YjE1IiBzdHJva2Utd2lkdGg9IjIiLz4KIDxyZWN0IHg9IjM2IiB5PSI0NiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjQ2IiByeD0iOCIgZmlsbD0idXJsKCNsb29wcykiLz4KIDxjaXJjbGUgY3g9IjUwIiBjeT0iMzEiIHI9IjI1IiBmaWxsPSIjMjAyMDIwIiBzdHJva2U9IiMxMjEyMTIiIHN0cm9rZS13aWR0aD0iMiIvPgogPGNpcmNsZSBjeD0iNTAiIGN5PSIzMSIgcj0iMjQiIGZpbGw9InVybCgjYmxhY2tsb29wcykiLz4KIDwvZz4KIDxwYXRoIGQ9Ik0xNiAyMGwtNy02TTEzIDM1SDVNODIgMTVsNy03TTg3IDMxbDktMiIgc3Ryb2tlPSIjNjViOTE4IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" alt="Microfono verde all’uncinetto"><h1>Canta <span>che ti passa!</span></h1><p class="tagline">Una parola, mille canzoni!</p></div><div class="meta"><span>1–10 giocatori</span><span>3–100 anni</span><span>${WORDS.length} parole bilingui</span></div><h2>Quanti giocatori?</h2><div class="grid">${Array.from({length:10},(_,i)=>btn('n'+(i+1),i+1,'')).join('')}</div>${rules}<p class="footer">Gioca insieme sullo stesso telefono.</p>`;
+ if(s==='names')h=`<p class="step">Preparazione della partita</p><h2>Chi gioca?</h2><p>Tocca un avatar per cambiarlo.</p>${S.players.map((p,i)=>`<div class="row">${btn('a'+i,AV[p.av][0],'av','aria-label="Cambia avatar del giocatore '+(i+1)+'"')}<div class="who"><input aria-label="Nome giocatore ${i+1}" data-i="${i}" maxlength="18" placeholder="Giocatore ${i+1}" value="${esc(p.name)}"><small>${AV[p.av][1]}</small></div></div>`).join('')}${btn('go','Inizia a giocare')}${btn('new','Indietro','big secondary')}`;
+ if(s==='word'){
+   const w=WORDS[S.word];
+   h=`<div class="playhead"><strong>Canta che ti passa!</strong><span>Parola ${S.round}</span></div><div class="stage" aria-live="polite" style="--n:${Math.max(5,w[0].length,w[1].length)}"><div class="lang">ITALIANO</div><div class="word">${esc(w[0].toUpperCase())}</div><div class="divider"></div><div class="lang">ENGLISH</div><div class="word en" lang="en">${esc(w[1].toUpperCase())}</div></div><div class="mini">${btn('next','Cambia parola','')}${btn('score','Assegna i punti','primary')}</div>`;
+ }
+ if(s==='score'||s==='end'){
+   const end=s==='end',list=S.players.map((p,i)=>({...p,i}));
+   if(end)list.sort((a,b)=>b.pts-a.pts);
+   const top=Math.max(...list.map(p=>p.pts));
+   const w=WORDS[S.word];
+   h=`<h2>${end?'Classifica finale':'Chi ha cantato?'}</h2>${end?'':`<div class="score-word">${esc(w[0].toUpperCase())} / ${esc(w[1].toUpperCase())}</div><p class="score-hint">+1 risposta esatta · −1 tentativo fallito<br>Nessun pulsante per chi non canta.</p>`}
+   ${list.map(p=>`<div class="row ${end&&p.pts===top?'winner':''}"><span class="av">${end&&p.pts===top?'🏆':AV[p.av][0]}</span>${who(p)}${end?'':btn('m'+p.i,'−1','minus','aria-label="Togli un punto a '+esc(p.name)+'" '+(p.pts===0?'disabled':''))}<span class="pts" aria-label="${p.pts} punti">${p.pts}</span>${end?'':btn('p'+p.i,'+1','plus','aria-label="Aggiungi un punto a '+esc(p.name)+'"')}</div>`).join('')}`;
+   h+=end?btn('again','Rivincita')+btn('new','Nuovi giocatori','big secondary'):btn('word','Riprova con la stessa parola','big')+btn('next','Prossima parola')+btn('end','Termina la partita','big secondary');
+ }
+ app.className=s==='word'?'play':'';
+ app.innerHTML=h;
+}
+function next(){
+ if(S.used.length>=WORDS.length)S.used=[];
+ const free=WORDS.map((_,i)=>i).filter(i=>!S.used.includes(i));
+ S.word=free[Math.floor(Math.random()*free.length)];S.used.push(S.word);S.screen='word';S.round++;
+}
+app.addEventListener('input',e=>{
+ const i=e.target.dataset.i;if(i===undefined||!S.players[i])return;
+ S.players[i].name=e.target.value;save();
+});
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-a]');if(!b||b.disabled)return;
+ const a=b.dataset.a,n=+a.slice(1);
+ if(/^n\d+$/.test(a)&&n>=1&&n<=10){S.players=Array.from({length:n},(_,i)=>({name:'',av:i,pts:0}));S.screen='names';S.round=0}
+ else if(/^a\d+$/.test(a)){const p=S.players[n];const taken=S.players.map(x=>x.av);do p.av=(p.av+1)%AV.length;while(taken.includes(p.av))}
+ else if(/^p\d+$/.test(a))S.players[n].pts++;
+ else if(/^m\d+$/.test(a))S.players[n].pts=Math.max(0,S.players[n].pts-1);
+ else if(a==='go'){S.players.forEach((p,i)=>p.name=p.name.trim()||'Giocatore '+(i+1));next()}
+ else if(a==='next')next();
+ else if(['score','end','word'].includes(a))S.screen=a;
+ else if(a==='again'){S.players.forEach(p=>p.pts=0);S.round=0;next()}
+ else if(a==='new'){S={screen:'count',players:[],used:S.used,word:null,round:0}}
+ else return;
+ save();draw();
+ if(!/^[pma]\d+$/.test(a))window.scrollTo(0,0);
+ else if(!/^a\d+$/.test(a)){const newButton=app.querySelector(`button[data-a="${a}"]`);if(newButton&&!newButton.disabled)newButton.focus({preventScroll:true});}
+});
+draw();
+
+</script>
+</body>
+</html>
